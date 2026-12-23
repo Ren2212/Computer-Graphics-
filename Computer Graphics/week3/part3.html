@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>part3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            color: #004080;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 10px;
+        }
+
+        p {
+            margin: 20px 0;
+        }
+
+        img {
+            display: block;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Reflecting on Affine and Viewing Transformations</h2>
+    <p>
+        <strong>Instructions:</strong>
+        <br>
+        <ul>
+            <li>List the transformation matrices used in Parts 1 and 2. Use general expressions instead of specific numbers [Angel 4.9, 5.3-5.5].</li>
+            <li>For each cube, provide the formula showing how matrices were concatenated to become the current transformation matrix (CTM) used in the vertex shader [Angel 4.10-4.11].</li>
+        </ul>
+    </p>
+
+    <p>
+        <strong>part1:</strong>
+        <br>
+        The translation applied in Part 1 is 0.5 units along the x, y, and z axes. A general expression for the translation matrix is as follows:
+        <br>
+        <img src="TranslationMatrix.jpg" alt="Translation Matrix">
+        <br>
+        Here, α<sub>x</sub>, α<sub>y</sub>, and α<sub>z</sub> represent the displacement in the x, y, and z directions. In Part 1, all of these values are 0.5.
+    </p>
+
+    <p>
+        <strong>part2:</strong>
+        <br>
+        Two initial transformations are translations. These use the same matrix as shown above.
+        <br>
+        <ul>
+            <li>The first translation is (0.5, 0.5, 0.5).</li>
+            <li>The second translation is (-1, -1, 0).</li>
+        </ul>
+        For the third cube, we apply a translation of (2, 2, 0), followed by two rotations.
+    </p>
+
+    <p>
+        The rotation matrix for the third cube can be generalized as:
+        <br>
+        <img src="RotationMatrix.jpg" alt="Rotation Matrix">
+        <br>
+        For this example, a 15° rotation about both the x and y axes was applied, so both rotation matrices were used, with Θ = 15°.
+    </p>
+
+    <p>
+        <strong>View and Projection Matrices:</strong>
+        <br>
+        Both parts use view and projection matrices. The view matrix is computed with the <code>lookAt</code> function, which takes three parameters: the eye position, the point to look at, and the up vector.
+        <br>
+        <img src="LookAt Function.jpg" alt="LookAt Function">
+        <br>
+        The projection matrix is given by:
+        <br>
+        <img src="ProjectionMatrix.jpg" alt="Projection Matrix">
+        <br>
+        where α represents the field of view, A is the aspect ratio, n is the near value, and f is the far value of the view frustum.
+    </p>
+
+    <p>
+        <strong>Current Transformation Matrix (CTM):</strong>
+        <br>
+        For the first two cubes, the CTM is the product of the projection, view, and translation matrices, applied as follows:
+        <br>
+        <code>CTM = P * V * T * x</code>
+        <br>
+        For the third cube, the rotation matrices are included before the translation and after the view matrix:
+        <br>
+        <code>CTM = P * V * R<sub>x</sub> * R<sub>y</sub> * T * x</code>
+    </p>
+
+</body>
+</html>

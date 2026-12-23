@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>part1</title>
+	<script src="../Common/webgl-utils.js"></script>
+	<script src="../Common/initShaders.js"></script>
+	<script src="../Common/MV.js"></script>
+	<script src="part1.js"></script>
+
+	<!-- Vertex shader -->
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 positionAttribute;
+		attribute vec4 colorAttribute;
+		uniform mat4 translationMatrix;
+		uniform mat4 viewMatrix;
+		varying vec4 vertexColor;
+
+		void main() {
+			vertexColor = colorAttribute;
+			gl_Position = viewMatrix * translationMatrix * positionAttribute;
+		}
+	</script>
+
+	<!-- Fragment shader -->
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 vertexColor;
+		void main() {
+			gl_FragColor = vertexColor;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="webgl-canvas" width="512" height="512">Your browser does not support WebGL</canvas>
+</body>
+</html>
