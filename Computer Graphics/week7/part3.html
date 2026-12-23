@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>02561 W7P3</title>
+	<script type="text/javascript" src="../Common/webgl-utils.js"></script>
+	<script type="text/javascript" src="../Common/initShaders.js"></script>
+	<script type="text/javascript" src="../Common/MV.js"></script>
+	<script type="text/javascript" src="part3.js"></script>
+	
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 a_Position;
+		attribute vec4 a_Normal;
+		uniform mat4 u_View;
+		uniform mat4 u_Perspective;
+		uniform mat4 u_TextureMatrix;
+		uniform float u_Reflective;
+		uniform vec3 u_cameraPosition;
+
+		varying vec4 v_TexCoord;
+		varying float v_Reflective;
+		varying vec3 v_cameraPosition;
+		varying vec4 v_Normal;
+		varying vec4 v_Position;
+
+		void main()
+		{
+			gl_Position = u_Perspective * u_View * a_Position;
+			v_TexCoord = u_TextureMatrix * a_Position;
+			v_Reflective = u_Reflective;
+			v_Normal = a_Normal;
+			v_Position = a_Position;
+			v_cameraPosition = u_cameraPosition;
+		}
+	</script>
+	
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 v_TexCoord;
+		uniform samplerCube texMap;
+
+		varying float v_Reflective;
+		varying vec3 v_cameraPosition;
+		varying vec4 v_Normal;
+		varying vec4 v_Position;
+
+		void main()
+		{
+			vec3 TexCoordFinal = v_TexCoord.xyz;
+
+			if (v_Reflective == 1.0) {
+				vec4 n_Normal = normalize(v_Normal);
+				vec3 i_w = (v_Position.xyz - v_cameraPosition)/length(v_Position.xyz - v_cameraPosition);
+				vec3 r_w = reflect(i_w, n_Normal.xyz);
+				TexCoordFinal = r_w;
+			}
+
+			gl_FragColor = textureCube(texMap, TexCoordFinal);
+
+		}
+	</script>
+</head>
+<body>
+	<canvas id="gl-canvas" width="512" height="512">Please use a browser that supports WebGL</canvas>
+	<button id="incrementSubd">Increment Subdivision</button>
+	<button id="decrementSubd">Decrement Subdivision</button>
+	<button id="toggleRotation">Toggle Camera Rotation</button>
+</body>
+</html>
