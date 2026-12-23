@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>part5</title>
+	<script defer src="../Common/webgl-utils.js"></script>
+	<script defer src="../Common/initShaders.js"></script>
+	<script defer src="../Common/MV.js"></script>
+	<script defer src="part5.js"></script>
+
+	<!-- Vertex Shader -->
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 positionAttr;
+		attribute vec4 colorAttr;
+		varying vec4 interpolatedColor;
+		uniform float offsetY;
+		void main() {
+			interpolatedColor = colorAttr;
+			gl_Position.x = positionAttr.x;
+			gl_Position.y = positionAttr.y + offsetY;
+			gl_Position.z = positionAttr.z;
+			gl_Position.w = positionAttr.w;
+		}
+	</script>
+
+	<!-- Fragment Shader -->
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		void main() {
+			gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0); /* Green Color */
+		}
+	</script>
+</head>
+<body>
+	<canvas id="webgl-canvas" width="512" height="512">
+		WebGL is not supported by your browser.
+	</canvas>
+</body>
+</html>
