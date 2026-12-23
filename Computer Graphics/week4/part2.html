@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>part2</title>
+	<script type="text/javascript" src="../Common/webgl-utils.js"></script>
+	<script type="text/javascript" src="../Common/initShaders.js"></script>
+	<script type="text/javascript" src="../Common/MV.js"></script>
+	<script type="text/javascript" src="part2.js"></script>
+
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 aVertexPosition;
+		attribute vec4 aVertexColor;
+		uniform mat4 uMatrixView;
+		uniform mat4 uMatrixPerspective;
+		varying vec4 vShaderColor;
+
+		void main() {
+			vShaderColor = aVertexColor;
+			gl_Position = uMatrixPerspective * uMatrixView * aVertexPosition;
+		}
+	</script>
+
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 vShaderColor;
+
+		void main() {
+			gl_FragColor = vShaderColor;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="webgl-canvas" width="512" height="512">Please use a browser that supports WebGL</canvas>
+	<div>
+		<button id="increaseSubd">Increase Subdivision</button>
+		<button id="reduceSubd">Reduce Subdivision</button>
+	</div>
+</body>
+</html>

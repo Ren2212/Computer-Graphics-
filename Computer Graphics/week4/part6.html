@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>part6</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        b {
+            color: #444;
+        }
+
+        i {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>02561_W04P6: Lighting and Shading Concepts</h1>
+
+    <section id="phong-difference">
+        <h2>a) Difference Between Phong Shading and Phong Lighting (Reflection Model)</h2>
+        <p>
+            <b>Phong Lighting Model:</b> The Phong lighting model considers the interaction between a surface point, a light source, and the viewer's perspective.
+            It calculates the light reflection based on the material properties of the object and consists of three components: ambient, diffuse, and specular reflections.
+        </p>
+        <p>
+            <b>Phong Shading Model:</b> Phong shading improves on Gouraud shading by re-normalizing surface normals at each pixel. It evaluates the lighting model
+            (such as the Phong lighting model) per pixel, using the results to color each pixel.
+        </p>
+        <p>
+            <i>Summary:</i> The shading model defines how the lighting model is implemented, while the Phong lighting model describes the light-material interaction effects.
+        </p>
+    </section>
+
+    <section id="shading-comparison">
+        <h2>b) Comparison: Flat, Gouraud, and Phong Shading</h2>
+
+        <h3>Flat Shading</h3>
+        <p>
+            <b>Flat Shading:</b> Illumination is calculated once per face, resulting in distinct shading per polygon.
+            <br><b>Pros:</b> Simple and fast computation.
+            <br><b>Cons:</b> Visible polygon boundaries, especially on smooth surfaces, leading to undesirable visual effects (e.g., Mach bands).
+        </p>
+
+        <h3>Gouraud Shading</h3>
+        <p>
+            <b>Gouraud Shading:</b> Illumination is computed at vertices, with colors interpolated across the surface.
+            <br><b>Pros:</b> Smoother shading than flat shading, reducing visible polygon edges.
+            <br><b>Cons:</b> Mach bands may still appear, and specular highlights are poorly represented due to interpolation.
+        </p>
+
+        <h3>Phong Shading</h3>
+        <p>
+            <b>Phong Shading:</b> Normals are interpolated across polygons, and illumination is calculated per pixel.
+            <br><b>Pros:</b> Smooth and accurate results, elimination of Mach bands, and improved specular highlights.
+            <br><b>Cons:</b> More computationally expensive due to per-pixel calculations.
+        </p>
+
+        <p>
+            <i>Best for Highlights:</i> Phong shading is superior for simulating highlights, as it recalculates direction vectors per pixel, producing more accurate results compared to Gouraud shading.
+        </p>
+    </section>
+
+    <section id="lighting-types">
+        <h2>c) Difference Between Directional Light and Point Light</h2>
+        <p>
+            <b>Directional Light:</b> A light source without a specific position, radiating in a fixed direction (w-coordinate set to 0).
+        </p>
+        <p>
+            <b>Point Light:</b> A light source with a defined position, radiating outward from that position (w-coordinate set to 1).
+            The light's intensity decreases inversely with distance.
+        </p>
+    </section>
+
+    <section id="eye-position-influence">
+        <h2>d) Does Eye Position Influence Shading?</h2>
+        <p>
+            The eye position does not influence the shading calculations in most models. Point light position affects shading, but not the viewer's position.
+        </p>
+    </section>
+
+    <section id="specular-term-effect">
+        <h2>e) Effect of Setting Specular Term to (0, 0, 0)</h2>
+        <p>
+            Setting the specular term to (0, 0, 0) removes the specular highlight, eliminating any shiny or mirror-like effects from the object’s surface.
+        </p>
+    </section>
+
+    <section id="shininess-effect">
+        <h2>f) Effect of Increasing Shininess Exponent (𝛼)</h2>
+        <p>
+            Increasing the shininess exponent makes the object appear shinier by concentrating the specular highlight into a smaller, brighter area.
+            Lowering the exponent causes the highlight to spread over a larger area, making it appear more diffuse.
+        </p>
+    </section>
+
+    <section id="coordinate-space">
+        <h2>g) In Which Coordinate Space Was the Lighting Computed?</h2>
+        <p>
+            The lighting calculations were performed in world space, not in view space.
+        </p>
+    </section>
+
+</body>
+</html>
