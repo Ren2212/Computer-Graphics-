@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Part 3</title>
+	<script type="text/javascript" src="../Common/webgl-utils.js"></script>
+	<script type="text/javascript" src="../Common/initShaders.js"></script>
+	<script type="text/javascript" src="../Common/MV.js"></script>
+	<script type="text/javascript" src="part3.js"></script>
+	
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 a_Position;
+		attribute vec2 a_TexCoord;
+		uniform mat4 u_Perspective;
+		uniform mat4 u_View;
+		varying vec2 vTexCoord;
+
+		void main()
+		{
+			gl_Position = u_Perspective * u_View * a_Position;
+			vTexCoord = a_TexCoord;
+		}
+	</script>
+	
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		uniform sampler2D texMap;
+		uniform float u_Visibility;
+		varying vec2 vTexCoord;
+		void main()
+		{
+			gl_FragColor = u_Visibility * texture2D(texMap, vTexCoord);
+			gl_FragColor.w = 1.0;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="gl-canvas" width="512" height="512">Please use a browser that supports WebGL</canvas>
+	<button id="toggleRotation">Toggle Light Rotation</button>
+</body>
+</html>
