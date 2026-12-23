@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>part3</title>
+	<script type="text/javascript" src="../Common/webgl-utils.js"></script>
+	<script type="text/javascript" src="../Common/initShaders.js"></script>
+	<script type="text/javascript" src="../Common/MV.js"></script>
+	<script type="text/javascript" src="part3.js"></script>
+
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 positionAttribute;
+		attribute vec4 colorAttribute;
+		varying vec4 interpolatedColor;
+		void main()
+		{
+			interpolatedColor = colorAttribute;
+			gl_Position = positionAttribute;
+			gl_PointSize = 10.0;
+		}
+	</script>
+
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 interpolatedColor;
+		void main()
+		{
+			gl_FragColor = interpolatedColor;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="canvas-webgl" width="512" height="512">Your browser does not support WebGL</canvas>
+
+	<select id="colorSelector" size="9">
+		<option value="0" selected>Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8">Cornflower</option>
+	</select>
+	<select id="backgroundSelector" size="1">
+		<option value="0">Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8" selected>Cornflower</option>
+	</select><br />
+	<button id="resetButton">Reset Canvas</button>
+	<button id="activatePointMode">Activate Point Mode</button>
+	<button id="activateTriangleMode">Activate Triangle Mode</button>
+</body>
+</html>
+

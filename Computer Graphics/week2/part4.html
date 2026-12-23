@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>part4_updated</title>
+	<script src="../Common/webgl-utils.js"></script>
+	<script src="../Common/initShaders.js"></script>
+	<script src="../Common/MV.js"></script>
+	<script src="part4.js"></script>
+
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 position;
+		attribute vec4 color;
+		varying vec4 fragColor;
+		void main() {
+			fragColor = color;
+			gl_Position = position;
+			gl_PointSize = 12.0;
+		}
+	</script>
+
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 fragColor;
+		void main() {
+			gl_FragColor = fragColor;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="webglCanvas" width="512" height="512">Your browser does not support WebGL</canvas>
+
+	<!-- Color selection menu -->
+	<select id="colorSelect" size="9">
+		<option value="0" selected>Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8">Cornflower</option>
+	</select>
+
+	<!-- Background clear color selection -->
+	<select id="clearColor" size="1">
+		<option value="0">Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8" selected>Cornflower</option>
+	</select><br />
+
+	<!-- Action buttons -->
+	<button id="clearCanvasBtn">Clear Canvas</button>
+	<button id="drawPointMode">Draw Points</button>
+	<button id="drawTriangleMode">Draw Triangles</button>
+	<button id="drawCircleMode">Draw Circles</button>
+</body>
+</html>

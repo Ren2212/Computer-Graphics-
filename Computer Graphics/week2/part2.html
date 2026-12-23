@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>part2</title>
+	<script defer src="../Common/webgl-utils.js"></script>
+	<script defer src="../Common/initShaders.js"></script>
+	<script defer src="../Common/MV.js"></script>
+	<script defer src="part2.js"></script>
+
+	<!-- Vertex Shader -->
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 vertexPosition;
+		attribute vec4 vertexColor;
+		varying vec4 fragColor;
+		void main() {
+			fragColor = vertexColor;
+			gl_Position = vertexPosition;
+			gl_PointSize = 10.0;
+		}
+	</script>
+
+	<!-- Fragment Shader -->
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 fragColor;
+		void main() {
+			gl_FragColor = fragColor;
+		}
+	</script>
+</head>
+<body>
+	<canvas id="interactive-canvas" width="512" height="512">Your browser needs WebGL support to display this content.</canvas>
+
+	<!-- Color and Clear Color Options -->
+	<select id="drawColorMenu" size="9">
+		<option value="0" selected>Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8">Cornflower</option>
+	</select>
+
+	<select id="backgroundColorMenu" size="1">
+		<option value="0">Black</option>
+		<option value="1">Red</option>
+		<option value="2">Yellow</option>
+		<option value="3">Green</option>
+		<option value="4">Blue</option>
+		<option value="5">Magenta</option>
+		<option value="6">Cyan</option>
+		<option value="7">White</option>
+		<option value="8" selected>Cornflower</option>
+	</select><br />
+
+	<button id="resetButton">Clear Canvas</button>
+</body>
+</html>
+
