@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>part4</title>
+	<script src="../Common/webgl-utils.js"></script>
+	<script src="../Common/initShaders.js"></script>
+	<script src="../Common/MV.js"></script>
+	<script src="../Common/OBJParser.js"></script>
+	<script src="part4.js"></script>
+
+	<script id="vertex-shader" type="x-shader/x-vertex">
+		attribute vec4 a_Position;
+		attribute vec4 a_Color;
+		attribute vec3 a_Normal;
+
+		uniform mat4 u_View;
+		uniform mat4 u_Perspective;
+		uniform mat4 u_Translation;
+
+		varying vec4 v_Color;
+		varying vec3 v_Normal;
+
+		void main() {
+			gl_Position = u_Perspective * u_View * u_Translation * a_Position;
+			v_Color = a_Color;
+			v_Normal = a_Normal;
+		}
+	</script>
+
+	<script id="fragment-shader" type="x-shader/x-fragment">
+		precision mediump float;
+		varying vec4 v_Color;
+		varying vec3 v_Normal;
+
+		uniform float u_diffuseCoefficient;
+		uniform float u_ambientCoefficient;
+		uniform float u_specularCoefficient;
+		uniform float u_shininessCoefficient;
+		uniform vec3 u_lightEmission;
+		uniform vec4 u_lightDirection;
+		uniform vec3 u_cameraPosition;
+		uniform vec3 u_cameraAim;
+
+		void main() {
+			vec3 normalizedNormal = normalize(v_Normal);
+			vec4 normalizedLightDir = normalize(u_lightDirection);
+
+			vec3 diffuseLighting = u_diffuseCoefficient * v_Color.rgb * u_lightEmission * max(dot(normalizedNormal, -normalizedLightDir.xyz), 0.0);
+			vec3 ambientLighting = u_ambientCoefficient * u_lightEmission;
+			vec3 viewDir = normalize(u_cameraPosition - u_cameraAim);
+			vec3 halfwayDir = normalize(-normalizedLightDir.xyz + viewDir);
+
+			vec3 specularLighting = u_specularCoefficient * u_lightEmission * pow(max(dot(normalizedNormal, halfwayDir), 0.0), u_shininessCoefficient);
+			vec3 totalLighting = diffuseLighting + ambientLighting + specularLighting;
+
+			gl_FragColor = vec4(totalLighting, v_Color.a);
+		}
+	</script>
+</head>
+<body>
+	<canvas id="gl-canvas" width="512" height="512">Your browser does not support WebGL</canvas>
+	<div><button id="toggleRotation">Toggle Camera Rotation</button></div>
+	<div>
+		Emitted Radiance (L<sub>e</sub>):
+		0.0 <input id="emittedRadience" type="range" min="0.0" max="2.0" step="0.1" value="1.0" /> 2.0
+	</div>
+	<div>
+		Ambient Coefficient (k<sub>a</sub>):
+		0.0 <input id="ambientCoefficient" type="range" min="0.0" max="1.0" step="0.1" value="0.5" /> 1.0
+	</div>
+	<div>
+		Diffuse Coefficient (k<sub>d</sub>):
+		0.0 <input id="diffuseCoefficient" type="range" min="0.0" max="1.0" step="0.1" value="0.5" /> 1.0
+	</div>
+	<div>
+		Specular Coefficient (k<sub>s</sub>):
+		0.0 <input id="specularCoefficient" type="range" min="0.0" max="1.0" step="0.1" value="0.5" /> 1.0
+	</div>
+	<div>
+		Shininess (s):
+		0.0 <input id="shininessCoefficient" type="range" min="0.0" max="1000.0" step="10.0" value="500.0" /> 1000.0
+	</div>
+</body>
+</html>
